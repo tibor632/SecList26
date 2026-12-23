@@ -1,0 +1,10 @@
+# Large wordlist (regenerate with: gunzip -k /usr/share/wordlists/rockyou.txt.gz)
+wordlists/rockyou.txt
+
+# Large qemu binaries from PoC collections
+**/qemu-system-x86_64
+
+# Python cache
+__pycache__/
+*.pyc
+tools/windows/winpeas.exe

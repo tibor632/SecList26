@@ -1,0 +1,7 @@
+#!/bin/bash
+# Wrapper: faketime '+1 hour' command ...
+LIB=/home/kali/OnThi_2026/tools/faketime/usr/lib/x86_64-linux-gnu/faketime/libfaketime.so.1
+export LD_PRELOAD="$LIB"
+export FAKETIME="$1"
+shift
+exec "$@"
