@@ -1,11 +1,25 @@
-# Các file không đưa lên GitHub
+# Các file lớn / bị GitHub chặn và bản thay thế
 
-Repo này là bản snapshot tài liệu/PoC/tool phục vụ ôn thi. Một số file lớn hoặc bị GitHub Push Protection chặn đã được loại khỏi repo:
+Một số file gốc không thể đưa trực tiếp lên GitHub (vượt 100MB hoặc bị GitHub Push Protection báo nhầm secret). Repo đã bổ sung **bản nén** để vẫn có dữ liệu:
 
-| File | Lý do | Cách lấy lại trên Kali |
+| File gốc | Lý do | Bản thay thế trong repo |
 |---|---|---|
-| `wordlists/rockyou.txt` | 139MB, vượt giới hạn file GitHub | `gunzip -k /usr/share/wordlists/rockyou.txt.gz` |
-| `PoC/**/qemu-system-x86_64` | File QEMU ~62MB, không cần cho đề | Có trong repo gốc `v12-security-pocs` |
-| `tools/windows/winpeas.exe` | GitHub Push Protection báo nhầm chuỗi giống secret trong binary | Tải từ PEASS-ng hoặc dùng bản local trên Kali |
+| `wordlists/rockyou.txt` | 139MB, vượt giới hạn file GitHub | `wordlists/rockyou.txt.gz` (51MB) |
+| `tools/windows/winpeas.exe` | GitHub Push Protection báo nhầm chuỗi giống secret | `tools/windows/winpeas.exe.gz` (6.9MB) |
+| `PoC/v12-security-pocs/qemu/qemu-system-x86_64` | File QEMU ~62MB | `PoC/v12-security-pocs/qemu/qemu-system-x86_64.gz` (18MB) |
+| `PoC/pocs/qemu/qemu-system-x86_64` | Bản trùng của file QEMU trên | Dùng bản `.gz` ở `v12-security-pocs/qemu/` |
 
-Các file còn lại (docs, PoC, tools, wordlists nhỏ, scripts) đều có trong repo.
+## Cách dùng lại
+
+```bash
+# rockyou
+gunzip -k wordlists/rockyou.txt.gz
+
+# winpeas
+gunzip -k tools/windows/winpeas.exe.gz
+
+# qemu
+gunzip -k PoC/v12-security-pocs/qemu/qemu-system-x86_64.gz
+```
+
+Các file gốc vẫn còn đầy đủ trên Kali tại `/home/kali/OnThi_2026`.
